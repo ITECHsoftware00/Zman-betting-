@@ -1,32 +1,91 @@
-# React + TypeScript + Vite
+# ZMAN Sportsbook
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+A modern, animated live sportsbook UI/UX demo built with **React**, **TypeScript**, **Tailwind CSS**, and **Framer Motion**.
 
-Currently, two official plugins are available:
+> **Disclaimer:** ZMAN is a play-money frontend simulator created for UI/UX demonstration purposes only. All balances, odds, transactions, and settlements are simulated locally in the browser — no real money or payment methods are used.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+---
 
-## React Compiler
+## Features
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+- **Dark Obsidian Design System** — High-contrast dark palette with electric emerald accents, glassmorphic navigation, and `tabular-nums` typography so live odds and scores never jitter.
+- **Smooth Animations (Framer Motion)** — Shared-element `layoutId` tab and filter indicators, animated `AnimatePresence` drawers and modals, score-change pops, odds-shift directional flashes (green ▲ / red ▼), and tactile button press feedback.
+- **Featured Hero Spotlight** — Auto-rotating match carousel with dynamic team-color ambient glows, live scoreboard, animated win-probability bar, and 1-click bet pills.
+- **Live Simulated Odds & Scores Feed** — Real-time scrolling ticker bar, periodic odds movements across Football, Basketball, Tennis, MMA/UFC, Esports, and Formula 1, plus live score updates.
+- **Match Detail Drawer** — Slide-over panel featuring animated match stats comparison bars and category-filtered betting markets (`Main`, `Totals`, `Handicap`, `Props`).
+- **Interactive Bet Slip** — Sticky desktop panel and mobile slide-out drawer supporting:
+  - **Single** and **Parlay (Combo)** modes
+  - Quick stake presets (`$10`, `$25`, `$50`, `$100`, `Max`)
+  - Automatic live odds syncing inside the slip
+  - Optional **+20% Parlay Boost** on 2+ leg combos
+  - Decimal (`DEC`) and American (`US`) odds format toggle
+- **My Bets, Cash-Out & Simulator** — Filter open/settled slips, test dynamic **Cash-Out** quotes, or click **Simulate Result** to trigger instant wins/losses.
+- **Demo Wallet & Persistence** — Instant virtual top-ups, transaction ledger, favorites, and settings persisted in `localStorage`.
 
-## Expanding the Oxlint configuration
+---
 
-If you are developing a production application, we recommend enabling type-aware lint rules by installing `tsrs` and editing `.oxlintrc.json`:
+## Tech Stack
 
-```json
-{
-  "$schema": "./node_modules/oxlint/configuration_schema.json",
-  "plugins": ["react", "typescript", "oxc"],
-  "options": {
-    "typeAware": true
-  },
-  "rules": {
-    "react/rules-of-hooks": "error",
-    "react/only-export-components": ["warn", { "allowConstantExport": true }]
-  }
-}
+- **React 19** + **TypeScript**
+- **Vite 8**
+- **Tailwind CSS v4** (`@tailwindcss/vite`)
+- **Framer Motion**
+- **Lucide React**
+
+---
+
+## Getting Started
+
+```bash
+# Clone the repository
+git clone https://github.com/ITECHsoftware00/Zman-betting-.git
+cd Zman-betting-
+
+# Install dependencies
+npm install
+
+# Start the development server
+npm run dev
 ```
 
-See the [Oxlint rules documentation](https://oxc.rs/docs/guide/usage/linter/rules) for the full list of rules and categories.
+Open [http://localhost:5173](http://localhost:5173) in your browser.
+
+### Available Scripts
+
+| Command | Description |
+| --- | --- |
+| `npm run dev` | Start Vite dev server with HMR |
+| `npm run build` | Type-check (`tsc -b`) and build production bundle to `dist/` |
+| `npm run preview` | Preview the production build locally |
+| `npm run lint` | Run Oxlint checks |
+
+---
+
+## Project Structure
+
+```text
+src/
+├── components/
+│   ├── BetSlip.tsx            # Single/Parlay slip, quick stakes, boost math
+│   ├── HeroSpotlight.tsx      # Featured match carousel with 1-click odds
+│   ├── MatchCard.tsx          # Event cards with live odds flash & win prob bar
+│   ├── MatchDetailDrawer.tsx  # Slide-over stats & full market categories
+│   ├── MyBetsView.tsx         # Open/settled bets, Cash-Out & result simulator
+│   ├── Navbar.tsx             # Sticky glass nav, search, odds toggle, wallet
+│   ├── PromotionsView.tsx     # Interactive +20% Parlay Boost & reload bonus
+│   ├── Sidebar.tsx            # Sports menu, Live & Favorites quick filters
+│   └── WalletModal.tsx        # Virtual balance top-up & transaction ledger
+├── data/
+│   └── matches.ts             # Mock sports, leagues, teams, stats & markets
+├── utils/
+│   └── odds.ts                # Odds formatting, currency & cash-out helpers
+├── App.tsx                    # App state, live odds/score engine, persistence
+├── index.css                  # Theme tokens, scrollbar & odds flash keyframes
+└── types.ts                   # Shared TypeScript interfaces
+```
+
+---
+
+## License
+
+Licensed under the [MIT License](LICENSE).
